@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Admin Dashboard | Job Portal')}"></th:block>
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: navbar}"></th:block>
+
+<main class="flex-grow-1 bg-light py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h2 class="fw-bold"><i class="fas fa-user-shield me-2 text-primary"></i>Admin Portal</h2>
+                <p class="text-muted">System Overview &amp; Analytics</p>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="fas fa-users fa-2x text-primary"></i>
+                        </div>
+                        <h1 class="display-4 fw-bold" th:text="${totalUsers}">0</h1>
+                        <h5 class="text-muted mb-0">Total Users</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="fas fa-briefcase fa-2x text-success"></i>
+                        </div>
+                        <h1 class="display-4 fw-bold" th:text="${totalJobs}">0</h1>
+                        <h5 class="text-muted mb-0">Total Jobs Posted</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                    <div class="card-body p-4 text-center">
+                        <div class="bg-info bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                            <i class="fas fa-clipboard-list fa-2x text-info"></i>
+                        </div>
+                        <h1 class="display-4 fw-bold" th:text="${totalApplications}">0</h1>
+                        <h5 class="text-muted mb-0">Total Applications</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0">Management Center</h4>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <a th:href="@{/admin/manage-users}" class="text-decoration-none">
+                            <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                                <div class="card-body p-4 d-flex align-items-center">
+                                    <div class="bg-light rounded-2 p-3 me-4 text-center" style="width: 70px; height: 70px;">
+                                        <i class="fas fa-user-cog fa-2x text-primary" style="line-height: 40px;"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="fw-bold text-dark mb-1">Manage Users</h4>
+                                        <p class="text-muted mb-0 text-wrap">View, manage roles, or remove any users (Students / Employers).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a th:href="@{/admin/manage-jobs}" class="text-decoration-none">
+                            <div class="card border-0 shadow-sm rounded-4 h-100 card-hover">
+                                <div class="card-body p-4 d-flex align-items-center">
+                                    <div class="bg-light rounded-2 p-3 me-4 text-center" style="width: 70px; height: 70px;">
+                                        <i class="fas fa-tasks fa-2x text-success" style="line-height: 40px;"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="fw-bold text-dark mb-1">Manage All Jobs</h4>
+                                        <p class="text-muted mb-0 text-wrap">Global control over job postings across the entire platform.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+
+</body>
+</html>

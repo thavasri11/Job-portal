@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Home | Job Portal')}"></th:block>
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: navbar}"></th:block>
+
+<main class="flex-grow-1">
+    <section class="hero-section text-center">
+        <div class="container position-relative" style="z-index: 1;">
+            <h1 class="display-3 fw-bold mb-4">Find Your Dream Job Today</h1>
+            <p class="lead mb-5">Connecting top talent with elite employers across the globe.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a th:href="@{/register}" class="btn btn-light btn-lg rounded-pill px-5">Join Now</a>
+                <a th:href="@{/login}" class="btn btn-outline-light btn-lg rounded-pill px-5">Login</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="card card-hover border-0 shadow-sm h-100 p-4">
+                    <div class="card-body">
+                        <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Search Jobs</h4>
+                        <p class="text-muted">Browse thousands of job openings across various industries.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-hover border-0 shadow-sm h-100 p-4">
+                    <div class="card-body">
+                        <i class="fas fa-file-alt fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Upload Resume</h4>
+                        <p class="text-muted">Create your profile and let employers find you.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card card-hover border-0 shadow-sm h-100 p-4">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle fa-3x text-primary mb-3"></i>
+                        <h4 class="fw-bold">Get Hired</h4>
+                        <p class="text-muted">Apply effortlessly and track your application status.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Manage Jobs | Admin Portal')}"></th:block>
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: navbar}"></th:block>
+
+<main class="flex-grow-1 bg-light py-5">
+    <div class="container">
+        
+        <div th:if="${param.deleted}" class="alert alert-warning alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-trash me-2"></i>Job has been removed from the platform globally.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div th:if="${param.created}" class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fas fa-check-circle me-2"></i>Job has been created globally!
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <a th:href="@{/admin/dashboard}" class="text-decoration-none d-block mb-1"><i class="fas fa-arrow-left me-1"></i> Back to Dashboard</a>
+                <h3 class="fw-bold mb-0">Platform Jobs</h3>
+            </div>
+            <a th:href="@{/admin/create-job}" class="btn btn-primary rounded-pill px-4 fw-bold">
+                <i class="fas fa-plus me-2"></i>Add Job
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="ps-4 py-3">ID</th>
+                                <th scope="col" class="py-3">Job Details</th>
+                                <th scope="col" class="py-3">Posted By</th>
+                                <th scope="col" class="py-3">Date</th>
+                                <th scope="col" class="text-end pe-4 py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:if="${#lists.isEmpty(jobs)}">
+                                <td colspan="5" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i class="fas fa-folder-open fa-3x mb-3"></i>
+                                        <h5>No jobs exist on the platform.</h5>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:each="job : ${jobs}">
+                                <td class="ps-4 fw-bold text-muted text-nowrap" th:text="${'#' + job.id}">ID</td>
+                                <td>
+                                    <h6 class="fw-bold mb-1" th:text="${job.title}">Job Title</h6>
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill"><i class="fas fa-map-marker-alt me-1"></i> <span th:text="${job.location}"></span></span>
+                                </td>
+                                <td th:text="${job.employer.name}">Employer Name</td>
+                                <td th:text="${#temporals.format(job.postedDate, 'dd MMM yyyy')}">Date</td>
+                                <td class="text-end pe-4">
+                                    <a th:href="@{/admin/delete-job/{id}(id=${job.id})}" class="btn btn-sm btn-danger rounded-pill px-3" onclick="return confirm('Are you sure you want to FORCE DELETE this job? All applications will also be lost.')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+
+</body>
+</html>

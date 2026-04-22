@@ -1,0 +1,7 @@
+package com.jobportal.domain;
+
+public enum ApplicationStatus {
+    APPLIED,
+    SHORTLISTED,
+    REJECTED
+}

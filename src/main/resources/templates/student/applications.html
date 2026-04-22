@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('My Applications | Job Portal')}"></th:block>
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: navbar}"></th:block>
+
+<main class="flex-grow-1 bg-light py-5">
+    <div class="container">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">My Applications</h3>
+            <a th:href="@{/student/jobs}" class="btn btn-outline-primary rounded-pill px-4 fw-bold">Browse More Jobs</a>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="ps-4 py-3">Job Details</th>
+                                <th scope="col" class="py-3">Applied On</th>
+                                <th scope="col" class="py-3">Status</th>
+                                <th scope="col" class="text-end pe-4 py-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:if="${#lists.isEmpty(applications)}">
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="fas fa-clipboard fa-3x mb-3"></i>
+                                    <h5>No applications yet</h5>
+                                    <p>Ready to jumpstart your career? Find jobs to apply to.</p>
+                                </td>
+                            </tr>
+                            <tr th:each="app : ${applications}">
+                                <td class="ps-4 py-3">
+                                    <h6 class="fw-bold mb-1" th:text="${app.job.title}">Job Title</h6>
+                                    <p class="text-muted small mb-0"><i class="fas fa-building me-1"></i> <span th:text="${app.job.employer.name}">Employer</span></p>
+                                </td>
+                                <td><i class="fas fa-calendar-day text-muted me-1"></i> <span th:text="${#temporals.format(app.appliedDate, 'dd MMM yyyy')}">Date</span></td>
+                                <td>
+                                    <span class="badge rounded-pill fw-normal text-white" 
+                                          th:classappend="${app.status.name() == 'APPLIED' ? 'bg-secondary' : (app.status.name() == 'SHORTLISTED' ? 'bg-success bg-opacity-75' : 'bg-danger bg-opacity-75')}"
+                                          th:text="${app.status}">STATUS</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a th:href="@{/student/job/{id}(id=${app.job.id})}" class="btn btn-sm btn-light rounded-pill px-3">
+                                        View Job
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+
+</body>
+</html>

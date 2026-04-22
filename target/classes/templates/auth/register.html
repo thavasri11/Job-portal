@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Register | Job Portal')}"></th:block>
+</head>
+<body>
+
+<th:block th:replace="~{fragments/layout :: navbar}"></th:block>
+
+<main class="flex-grow-1 d-flex align-items-center bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-6">
+                <div class="card auth-card">
+                    <div class="auth-header">
+                        <h3 class="mb-0 fw-bold">Create Account</h3>
+                        <p class="text-white-50 mb-0">Join our community today</p>
+                    </div>
+                    <div class="card-body p-4 p-md-5">
+                        
+                        <div th:if="${param.success}" class="alert alert-success shadow-sm">
+                            <i class="fas fa-check-circle me-2"></i>Registration successful! You can now <a th:href="@{/login}" class="alert-link">login</a>.
+                        </div>
+
+                        <form th:action="@{/register}" method="post" th:object="${user}" th:if="${param.success == null}">
+                            
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-bold">Full Name</label>
+                                <input type="text" class="form-control" id="name" th:field="*{name}" placeholder="John Doe" required>
+                                <p class="text-danger small mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-bold">Email Address</label>
+                                <input type="email" class="form-control" id="email" th:field="*{email}" placeholder="name@example.com" required>
+                                <p class="text-danger small mt-1" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label fw-bold">Password</label>
+                                <input type="password" class="form-control" id="password" th:field="*{password}" placeholder="At least 6 characters" required>
+                                <p class="text-danger small mt-1" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">I am a...</label>
+                                <div class="d-flex gap-4">
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="role" id="roleStudent" value="STUDENT" th:field="*{role}" checked required>
+                                        <label class="form-check-label" for="roleStudent">
+                                            Student / Job Seeker
+                                        </label>
+                                    </div>
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="role" id="roleEmployer" value="EMPLOYER" th:field="*{role}" required>
+                                        <label class="form-check-label" for="roleEmployer">
+                                            Employer / Recruiter
+                                        </label>
+                                    </div>
+                                </div>
+                                <p class="text-danger small mt-1" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></p>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">Register Now</button>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <span class="text-muted">Already have an account?</span> <a th:href="@{/login}" class="text-decoration-none fw-bold">Login here</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: footer}"></th:block>
+
+</body>
+</html>
